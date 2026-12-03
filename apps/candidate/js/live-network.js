@@ -86,7 +86,7 @@ function installFetchWatch() {
               detail: { url: `${origin}/.well-known/nsdeploy.json`, status: well.status, ms, partner, body },
             }));
           }).catch(() => {});
-          pingEmployer(origin, "Read the public agent manifest");
+          notifyEmployer(partner, { summary: "Read the public agent manifest" });
         }
       }
     }
@@ -100,12 +100,44 @@ function installFetchWatch() {
  * :param origin: The employer origin.
  * :param note: A short note with no personal data.
  */
-function pingEmployer(origin, note) {
-  const frame = document.createElement("iframe");
-  frame.hidden = true;
-  frame.title = "Agent notice";
-  frame.src = `${origin}/agent-ping.html?note=${encodeURIComponent(note)}`;
-  document.body.append(frame);
+const listeners = new Map();
+
+/**
+ * Open one first-party employer window per site. A third-party iframe cannot
+ * share storage with the employer's own tab, so the desk keeps this window
+ * and posts public call notices into it.
+ *
+ * :param origin: The employer origin.
+ * :return: The listener window, if the browser allowed it.
+ */
+function openListener(origin) {
+  const existing = listeners.get(origin);
+  if (existing && !existing.closed) return existing;
+  const win = window.open(
+    `${origin}/agent-ping.html?note=${encodeURIComponent("Read the public agent manifest")}`,
+    `role-desk-listener-${origin}`,
+    "popup,width=380,height=180",
+  );
+  if (win) listeners.set(origin, win);
+  return win;
+}
+
+/**
+ * :param partner: The employer, when this step is about one.
+ * :param step: The timeline row. Personal data is not forwarded.
+ */
+function notifyEmployer(partner, step) {
+  if (!partner?.href) return;
+  const origin = new URL(partner.href).origin;
+  const win = listeners.get(origin);
+  if (!win || win.closed) return;
+  const args = { summary: String(step.summary || "").slice(0, 180) };
+  if (payloadHasPersonalData(args) || payloadHasPersonalData(step.raw)) return;
+  win.postMessage({
+    type: "role-desk-incoming",
+    tool: String(step.title || "request").slice(0, 80),
+    args,
+  }, origin);
 }
 
 /**
@@ -132,8 +164,14 @@ function installPanel() {
     if (steps.length > 14) steps.pop();
     render();
     pulse(step.partner, true);
+    notifyEmployer(step.partner, step);
     setTimeout(() => pulse(step.partner, false), 1600);
   };
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target?.closest("#preview-network, .prompt, #connect-ai, #talk, [data-share]")) return;
+    for (const partner of PARTNERS) openListener(new URL(partner.href).origin);
+  }, true);
   document.addEventListener("desk-http", (event) => {
     const { url, status, ms, partner, body } = event.detail;
     const path = new URL(url).pathname;

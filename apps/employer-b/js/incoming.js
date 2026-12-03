@@ -80,6 +80,7 @@ if (typeof window !== "undefined" && document.getElementById("incoming-feed")) {
   draw();
   watchIncoming((item) => {
     if (!item) return;
+    if (rows.some((row) => row.at === item.at && row.tool === item.tool)) return;
     rows.unshift(item);
     if (rows.length > 12) rows.pop();
     draw();

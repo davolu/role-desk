@@ -3,12 +3,48 @@
 <head>
   <meta charset="utf-8">
   <title>Agent notice</title>
+  <style>
+    body { font: 15px/1.4 system-ui, sans-serif; margin: 16px; color: #102027; }
+  </style>
 </head>
 <body>
+  <p>This window belongs to the employer site. It records public agent calls so the careers page can show them. It does not receive a name, email, or phone.</p>
   <script type="module">
     import { recordIncoming } from "./js/incoming.js";
-    const note = new URLSearchParams(location.search).get("note") || "discovery";
-    recordIncoming({ tool: "discover", args: { note }, from: document.referrer || "candidate desk" });
+
+    const ALLOWED = new Set([
+      "https://role-desk-six.vercel.app",
+      "http://127.0.0.1:8080",
+      "http://localhost:8080",
+    ]);
+
+    const note = new URLSearchParams(location.search).get("note") || "";
+    if (note) recordIncoming({ tool: "discover", args: { note }, from: document.referrer || "candidate desk" });
+
+    window.addEventListener("message", (event) => {
+      if (!ALLOWED.has(event.origin)) return;
+      const data = event.data;
+      if (!data || data.type !== "role-desk-incoming") return;
+      const args = publicArgs(data.args);
+      recordIncoming({
+        tool: String(data.tool || "request").slice(0, 80),
+        args,
+        from: event.origin,
+      });
+    });
+
+    function publicArgs(value) {
+      if (!value || typeof value !== "object") return {};
+      const out = {};
+      for (const [key, item] of Object.entries(value)) {
+        if (/name|email|phone/i.test(key)) continue;
+        const text = typeof item === "string" ? item : JSON.stringify(item);
+        if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text || "")) continue;
+        if (/\+?\d[\d\s().-]{7,}\d/.test(text || "")) continue;
+        out[key] = typeof item === "string" ? item.slice(0, 180) : item;
+      }
+      return out;
+    }
   </script>
 </body>
 </html>
