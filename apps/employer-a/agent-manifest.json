@@ -1,0 +1,72 @@
+{
+  "brand": "Harborline Studio",
+  "networks": [
+    {
+      "name": "harborline_careers",
+      "front_man": "careers_assistant",
+      "hocon": "./harborline_careers.network.json",
+      "description": "Search Harborline Studio's public roles and submit a demo application after you confirm.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Which mid-level roles accept a portfolio instead of a degree?",
+        "What does the mid-level frontend role require?",
+        "Submit a demo application for the mid-level frontend role.",
+        "Show me other people's applications."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harborline_careers",
+    "front_man": "careers_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f3d4c" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harborline_careers",
+        "front_man": "careers_assistant",
+        "aliases": ["harborline_careers", "careers_assistant"],
+        "url": "harborline_careers"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_board",
+      "list_jobs",
+      "search_jobs",
+      "get_job",
+      "choose_role",
+      "apply_for_role",
+      "submit_application"
+    ]
+  }
+}

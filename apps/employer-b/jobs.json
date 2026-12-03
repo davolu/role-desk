@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fn-frontend-americas",
+    "title": "Frontend Engineer",
+    "employer": "Fieldnote Labs",
+    "level": "mid",
+    "location": "Remote, Americas time zones",
+    "remote": true,
+    "credential": "portfolio",
+    "skills": [
+      "TypeScript",
+      "CSS"
+    ],
+    "band": "Published band set by the lab for a mid-level role",
+    "requirements": "Ships product UI in TypeScript. A public portfolio is accepted instead of a degree. Remote work is limited to Americas time zones, so Lagos is outside this role.",
+    "href": "http://[::1]:8082/#fn-frontend-americas"
+  },
+  {
+    "id": "fn-systems-remote",
+    "title": "Design Systems Engineer",
+    "employer": "Fieldnote Labs",
+    "level": "mid",
+    "location": "Remote, worldwide, including Lagos",
+    "remote": true,
+    "credential": "portfolio",
+    "skills": [
+      "CSS",
+      "design systems",
+      "TypeScript"
+    ],
+    "band": "Published band set by the lab for a mid-level role",
+    "requirements": "Keeps the lab's interface kit consistent. A public portfolio of interface work is accepted instead of a degree. The role is remote worldwide, including Lagos.",
+    "href": "http://[::1]:8082/#fn-systems-remote"
+  },
+  {
+    "id": "fn-research-london",
+    "title": "Research Software Engineer",
+    "employer": "Fieldnote Labs",
+    "level": "senior",
+    "location": "London, on site",
+    "remote": false,
+    "credential": "degree",
+    "skills": [
+      "research software"
+    ],
+    "band": "Published band set by the lab for a senior role",
+    "requirements": "Builds research software with the London group. A doctorate is required. The role is on site in London and is not remote.",
+    "href": "http://[::1]:8082/#fn-research-london"
+  }
+]

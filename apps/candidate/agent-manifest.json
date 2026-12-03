@@ -1,0 +1,85 @@
+{
+  "brand": "Role Desk",
+  "networks": [
+    {
+      "name": "desk",
+      "front_man": "front_desk",
+      "hocon": "./desk.network.json",
+      "description": "Rank public roles against your private brief and file an application packet on this desk.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.",
+        "Put the matching roles on my desk.",
+        "Draft a packet for the top match, then file it on my desk.",
+        "Schedule an interview for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk calls the employer sites in allowed_peers after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "desk",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3f2a16"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "desk",
+        "front_man": "front_desk",
+        "aliases": [
+          "desk",
+          "front_desk"
+        ],
+        "url": "desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_brief",
+      "read_public",
+      "rank_roles",
+      "apply_request",
+      "save_shortlist",
+      "clear_shortlist",
+      "draft_packet",
+      "file_packet"
+    ]
+  }
+}

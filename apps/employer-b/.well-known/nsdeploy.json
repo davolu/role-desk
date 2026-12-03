@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fieldnote_careers",
+      "front_man": "careers_assistant",
+      "aliases": [
+        "fieldnote_careers",
+        "careers_assistant"
+      ],
+      "url": "fieldnote_careers"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

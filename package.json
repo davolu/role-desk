@@ -1,0 +1,16 @@
+{
+  "name": "role-desk",
+  "private": true,
+  "type": "module",
+  "description": "A candidate-owned hiring desk on the open agentic web, with two demo employer sites and a careers-site kit.",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "check": "node scripts/build-all.mjs --check",
+    "test": "node scripts/test-all.mjs",
+    "serve:desk": "node vendor/agentify-website/scripts/serve_site.mjs apps/candidate --port 8080 --open-as 127.0.0.1",
+    "serve:harborline": "node vendor/agentify-website/scripts/serve_site.mjs apps/employer-a --port 8081 --open-as localhost",
+    "serve:fieldnote": "node vendor/agentify-website/scripts/serve_site.mjs apps/employer-b --host ::1 --port 8082",
+    "kit": "node --experimental-strip-types packages/careers-kit/src/cli.ts"
+  },
+  "license": "Apache-2.0"
+}

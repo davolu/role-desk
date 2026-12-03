@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role Desk — your hiring desk</title>
+  <meta name="description" content="Role Desk is a candidate-owned hiring desk. Rank public roles against a private brief and file an application packet in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/desk.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#brief-form">Skip to the brief</a>
+  <header class="top">
+    <div class="brand">
+      <img src="favicon.svg" width="36" height="36" alt="">
+      <div>
+        <p class="eyebrow">Candidate-owned</p>
+        <h1>Role Desk</h1>
+      </div>
+    </div>
+    <p class="lede">Keep the search on your side of the table. The desk ranks public roles against a brief that stays in this browser, then files a packet here. An application, if you ask for one, opens on the employer's own window.</p>
+  </header>
+
+  <main>
+    <ol class="steps">
+      <li>Save a brief. Contact fields stay on this page.</li>
+      <li>Ask the assistant. Each employer gets a consent card first.</li>
+      <li>Keep a shortlist, draft a packet, and file it here if you want a record.</li>
+      <li>Apply only when you say so. You type your details in the employer's window.</li>
+    </ol>
+
+    <section class="demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Demo question</h2>
+      <p id="demo-query">Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.</p>
+      <button id="copy-query" type="button">Copy this question</button>
+      <p class="hint">Load the sample brief first. It sets a mid-level frontend search for remote or Lagos, with a portfolio instead of a degree. It does not fill your name, email or phone.</p>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Private brief</h2>
+        <form id="brief-form">
+          <label for="brief-family">Job family</label>
+          <input id="brief-family" name="family" type="text" maxlength="40" autocomplete="off" placeholder="frontend">
+
+          <label for="brief-level">Level</label>
+          <select id="brief-level" name="level">
+            <option value="junior">Junior</option>
+            <option value="mid" selected>Mid-level</option>
+            <option value="senior">Senior</option>
+          </select>
+
+          <label for="brief-location">Place</label>
+          <input id="brief-location" name="location" type="text" maxlength="80" autocomplete="off" placeholder="Lagos">
+
+          <label class="check" for="brief-remote">
+            <input id="brief-remote" name="remote" type="checkbox">
+            Remote is fine
+          </label>
+
+          <label for="brief-credential">Credential</label>
+          <select id="brief-credential" name="credential">
+            <option value="portfolio" selected>Portfolio instead of a degree</option>
+            <option value="degree">A degree is acceptable</option>
+          </select>
+
+          <label for="brief-skills">Skills, separated by commas</label>
+          <textarea id="brief-skills" name="skills" maxlength="240" rows="3" placeholder="TypeScript, CSS, accessible interfaces"></textarea>
+
+          <label for="brief-portfolio">Portfolio link</label>
+          <input id="brief-portfolio" name="portfolioUrl" type="url" maxlength="200" placeholder="https://example.com/portfolio">
+
+          <fieldset class="private">
+            <legend>Stays on this desk</legend>
+            <p id="private-note">Name, email and phone are not read by the assistant and are not put in a request to Harborline Studio or Fieldnote Labs.</p>
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email">
+            <label for="contact-phone">Phone</label>
+            <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+          </fieldset>
+
+          <div class="row">
+            <button id="save-brief" type="button">Save brief</button>
+            <button id="load-sample" type="button" class="secondary">Load sample brief</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="shortlist-heading">
+        <h2 id="shortlist-heading">Shortlist</h2>
+        <p class="hint">The assistant writes this list after you ask it to keep the matches. You can also try a direct read of the two boards.</p>
+        <pre id="shortlist">No roles on the desk yet.</pre>
+        <div class="row">
+          <button id="match-boards" type="button">Read both boards</button>
+          <button id="clear-shortlist" type="button" class="secondary">Clear shortlist</button>
+        </div>
+        <h3>Boards</h3>
+        <pre id="partner-list"></pre>
+        <p id="desk-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="packet-heading">
+        <h2 id="packet-heading">Packet</h2>
+        <p class="hint">A packet is a note on this desk. Filing it records it here. It does not submit an application.</p>
+        <pre id="packet-view">No packet drafted.</pre>
+        <button id="file-packet-button" type="button">File the packet on this desk</button>
+        <h3>Filed on this desk</h3>
+        <pre id="filed-list">Nothing filed on this desk yet.</pre>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Role Desk</h2>
+      <p>The assistant can read the saved brief, ask Harborline Studio and Fieldnote Labs about public roles, rank what they return, and file a packet on this desk.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. A call to another site waits for a consent card.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Role Desk is a fictional demo for the open agentic web. Harborline Studio and Fieldnote Labs are fictional employers. Nothing here is a real application.</p>
+  </footer>
+</body>
+</html>

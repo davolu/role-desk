@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldnote Labs — careers</title>
+  <meta name="description" content="Careers at Fieldnote Labs, a fictional research software lab. Search public roles and submit a demo application.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/careers.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#filters">Skip to search</a>
+  <header class="top">
+    <p class="eyebrow">Fictional lab · notes from the field</p>
+    <div class="brand">
+      <img src="favicon.svg" width="36" height="36" alt="">
+      <h1>Fieldnote Labs</h1>
+    </div>
+    <p class="lede">Fieldnote writes research software and the interface kit around it. These roles are a demo board. Read the credential line: some roles take a portfolio, and some do not.</p>
+  </header>
+  <main>
+    <section id="filters" class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">Roles on the board</h2>
+      <div class="filters">
+        <label for="filter-query">Words</label>
+        <input id="filter-query" type="search" maxlength="80">
+        <label for="filter-level">Level</label>
+        <select id="filter-level">
+          <option value="">Any</option>
+          <option value="junior">Junior</option>
+          <option value="mid">Mid-level</option>
+          <option value="senior">Senior</option>
+        </select>
+        <label for="filter-remote">Remote</label>
+        <select id="filter-remote">
+          <option value="">Any</option>
+          <option value="yes">Remote</option>
+          <option value="no">Not remote</option>
+        </select>
+        <label for="filter-location">Place contains</label>
+        <input id="filter-location" type="text" maxlength="80">
+        <label for="filter-credential">Credential</label>
+        <select id="filter-credential">
+          <option value="">Any</option>
+          <option value="portfolio">Portfolio instead of a degree</option>
+          <option value="degree">Degree required</option>
+        </select>
+        <button id="search-jobs" type="button">Search roles</button>
+      </div>
+      <pre id="job-list"></pre>
+    </section>
+    <div class="split">
+      <section class="panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading">Requirements</h2>
+        <pre id="job-detail">Choose a role to read what it asks for.</pre>
+        <h3>Limits</h3>
+        <p id="policies"></p>
+      </section>
+      <section class="panel" aria-labelledby="apply-heading">
+        <h2 id="apply-heading">Demo application</h2>
+        <p class="hint">This form records a demo in this browser. It does not reach a real hiring system, and it cannot be withdrawn here.</p>
+        <form id="apply-form">
+          <label for="apply-role">Role</label>
+          <select id="apply-role" name="roleId">
+            <option value="fn-frontend-americas">Frontend Engineer</option>
+            <option value="fn-systems-remote">Design Systems Engineer</option>
+            <option value="fn-research-london">Research Software Engineer</option>
+          </select>
+          <label for="apply-name">Name</label>
+          <input id="apply-name" name="name" type="text" maxlength="80" autocomplete="name">
+          <label for="apply-email">Email</label>
+          <input id="apply-email" name="email" type="email" maxlength="120" autocomplete="email">
+          <label for="apply-phone">Phone, optional</label>
+          <input id="apply-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+          <label for="apply-portfolio">Portfolio link, optional</label>
+          <input id="apply-portfolio" name="portfolioUrl" type="url" maxlength="200">
+          <button id="apply-button" type="submit">Submit the application</button>
+        </form>
+        <p id="apply-status" role="status"></p>
+        <h3>Submitted in this browser</h3>
+        <pre id="applications">No demo application yet.</pre>
+      </section>
+    </div>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Fieldnote</h2>
+      <p>The assistant can search these public roles, explain what a role asks for, and submit a demo application after you confirm.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Fieldnote Labs is fictional. It is not affiliated with any real employer. Demo applications never leave this browser.</p>
+  </footer>
+</body>
+</html>
