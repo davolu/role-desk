@@ -62,16 +62,18 @@
             <button class="prompt" type="button" data-prompt="Draft a packet for the top match, then file it on my desk.">Draft and file a packet</button>
           </div>
           <p id="demo-query" class="sr">Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.</p>
-          <button id="copy-query" class="text-button" type="button">Copy the demo question</button>
+          <button id="copy-query" class="subtle" type="button">Copy demo question</button>
         </div>
 
         <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-          <div class="assistant-intro">
-            <h2 id="assistant-heading">Ask Role Desk</h2>
-            <p>It reads the brief on this page, then asks the two employer sites. Add your own model key below. Otari and OpenRouter both have a connect button.</p>
+          <div class="assistant-bar">
+            <div>
+              <h2 id="assistant-heading">Ask Role Desk</h2>
+              <p class="assistant-note">It asks the employers after you allow them. Your name stays on this desk.</p>
+            </div>
+            <button id="connect-ai" type="button">Connect your AI</button>
           </div>
-          <p class="assistant-note">Your messages and the brief the assistant reads go to the provider you choose. You confirm anything that cannot be undone. A call to another site waits for a consent card.</p>
-          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the brief and the shortlist directly.</p>
+          <p id="assistant-status" role="status">Connecting…</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="assistant-panels">

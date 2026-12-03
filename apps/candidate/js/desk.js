@@ -477,6 +477,18 @@ export class DeskPage {
         this.render();
       }
     });
+    const connect = document.getElementById("connect-ai");
+    if (connect) {
+      connect.addEventListener("click", () => {
+        const settings = document.querySelector("#agent-app .ns-settings");
+        if (settings) {
+          settings.open = true;
+          settings.scrollIntoView({block: "nearest"});
+          return;
+        }
+        document.getElementById("assistant-status")?.scrollIntoView({block: "nearest"});
+      });
+    }
     const copy = document.getElementById("copy-query");
     const query = document.getElementById("demo-query");
     if (copy && query) {

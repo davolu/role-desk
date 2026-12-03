@@ -43,17 +43,27 @@
     <section id="filters" class="panel">
       <h2 id="search-heading">Roles on the board</h2>
       <div class="filters">
-        <label for="filter-query">Words</label>
-        <input id="filter-query" type="search" maxlength="80" placeholder="frontend, systems, London">
-        <label for="filter-level">Level</label>
-        <select id="filter-level"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid-level</option><option value="senior">Senior</option></select>
-        <label for="filter-remote">Remote</label>
-        <select id="filter-remote"><option value="">Any</option><option value="yes">Remote</option><option value="no">Not remote</option></select>
-        <label for="filter-location">Place contains</label>
-        <input id="filter-location" type="text" maxlength="80" placeholder="Lagos">
-        <label for="filter-credential">Credential</label>
-        <select id="filter-credential"><option value="">Any</option><option value="portfolio">Portfolio instead of a degree</option><option value="degree">Degree required</option></select>
-        <button id="search-jobs" type="button">Search roles</button>
+        <div class="field grow">
+          <label for="filter-query">Words</label>
+          <input id="filter-query" type="search" maxlength="80" placeholder="frontend, systems, London">
+        </div>
+        <div class="field">
+          <label for="filter-level">Level</label>
+          <select id="filter-level"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid-level</option><option value="senior">Senior</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-remote">Remote</label>
+          <select id="filter-remote"><option value="">Any</option><option value="yes">Remote</option><option value="no">Not remote</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-location">Place</label>
+          <input id="filter-location" type="text" maxlength="80" placeholder="Lagos">
+        </div>
+        <div class="field">
+          <label for="filter-credential">Credential</label>
+          <select id="filter-credential"><option value="">Any</option><option value="portfolio">Portfolio instead of a degree</option><option value="degree">Degree required</option></select>
+        </div>
+        <button id="search-jobs" type="button">Search</button>
       </div>
       <div id="job-list" class="cards"></div>
     </section>

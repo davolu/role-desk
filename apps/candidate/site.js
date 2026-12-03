@@ -47,8 +47,8 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? "Connect a key to start."
+        : "Ready.";
       if (!needsKey) {
         AssistantMount.greet();
       }
