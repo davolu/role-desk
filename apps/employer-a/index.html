@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/careers.js"></script>
+  <script type="module" src="js/incoming.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -35,6 +36,10 @@
         <article><h3>Portfolio counts</h3><p>Shipped interface work can stand in for a degree, when the role says so.</p></article>
         <article><h3>Remote, including Lagos</h3><p>Some roles are worldwide. The location line on each card is the source of truth.</p></article>
       </div>
+    </section>
+    <section class="incoming" aria-live="polite">
+      <h2>Incoming agent requests <span id="incoming-count" class="count">0</span></h2>
+      <ol id="incoming-feed"></ol>
     </section>
     <section class="agent-ready" aria-labelledby="agent-heading">
       <h2 id="agent-heading">This site talks to candidate agents</h2>

@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/careers.js"></script>
+  <script type="module" src="js/incoming.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -35,6 +36,10 @@
         <li><h3>Quiet tools</h3><p>The interface should stay out of the way of the work.</p></li>
         <li><h3>Clear limits</h3><p>A role is remote worldwide, or it is not. The card says which.</p></li>
       </ol>
+    </section>
+    <section class="incoming" aria-live="polite">
+      <h2>Incoming agent requests <span id="incoming-count" class="count">0</span></h2>
+      <ol id="incoming-feed"></ol>
     </section>
     <section class="agent-ready">
       <h2>This site is agent-ready</h2>

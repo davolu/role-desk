@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Agent notice</title>
+</head>
+<body>
+  <script type="module">
+    import { recordIncoming } from "./js/incoming.js";
+    const note = new URLSearchParams(location.search).get("note") || "discovery";
+    recordIncoming({ tool: "discover", args: { note }, from: document.referrer || "candidate desk" });
+  </script>
+</body>
+</html>

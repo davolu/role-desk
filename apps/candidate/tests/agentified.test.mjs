@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { Desk } from "../js/desk.js";
 import { applyRequest, partnerRequest, stripContact } from "../js/brief.js";
+import { payloadHasPersonalData, prefillMessage } from "../js/payload.js";
 import { rankRoles } from "../js/rank.js";
 import { sampleBrief } from "../js/partners.js";
 import { ActionRegistry } from "../runtime/actions.js";
@@ -587,6 +588,9 @@ class AgentifiedSiteTest {
     assert.ok(!leaked.includes(CONTACT.email));
     assert.ok(!leaked.includes(CONTACT.name));
     assert.ok(!leaked.includes(CONTACT.phone));
+    assert.equal(payloadHasPersonalData(state), false);
+    assert.equal(payloadHasPersonalData(prefillMessage(CONTACT)), true);
+    assert.equal(prefillMessage(CONTACT).type, "role-desk-prefill");
     assert.ok(!state.partnerRequest.includes("example.com"));
     const roles = [
       ROLE,

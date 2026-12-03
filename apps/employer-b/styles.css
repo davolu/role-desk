@@ -24,6 +24,11 @@ a { color: var(--green); }
 .lede { max-width: 58ch; }
 .values ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; list-style: none; }
 .values h3, .panel h2, .agent-ready h2 { font-family: var(--display); font-weight: 560; }
+.incoming { border: 1px solid var(--ink); padding: 12px 14px; margin: 8px 0 16px; background: white; }
+.incoming h2 { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-weight: 560; }
+.incoming .count { background: var(--green); color: white; min-width: 1.6rem; text-align: center; font-size: 0.8rem; padding: 2px 8px; }
+.incoming ol { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.incoming li { border-bottom: 1px solid var(--line); padding-bottom: 8px; font-size: 0.86rem; }
 .agent-ready { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 0; margin: 8px 0 18px; }
 .panel { padding: 8px 0 18px; }
 .split { display: grid; gap: 12px 16px; }

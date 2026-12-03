@@ -5,11 +5,13 @@
 import { ApplicationBook } from "../js/applications.js";
 import { BRAND } from "../js/brand.js";
 import { JOBS } from "../js/jobs.js";
+import { recordIncoming } from "../js/incoming.js";
 
 /**
  * Shares one irreversible demo application with the sites in BRAND.callers.
  */
 export class WriteWindow {
+  static pendingPrefill = null;
   static CALLERS = BRAND.callers;
   static SITE_NAME = BRAND.name;
   static CONFIRM_LABEL = "Submit this application";
@@ -55,6 +57,7 @@ export class WriteWindow {
    * :return: A refusal, or a promise of the visitor's result.
    */
   static start(args, context) {
+    recordIncoming({ tool: "submit_application", args });
     const book = new ApplicationBook(BRAND.prefix);
     const problem = book.problem(args.roleId);
     if (problem) {
@@ -83,7 +86,21 @@ export class WriteWindow {
     const box = WriteWindow.element("main", "");
     box.append(WriteWindow.intro(state), WriteWindow.summaryCard(state), WriteWindow.form(state, box));
     document.body.append(WriteWindow.header(), box);
+    WriteWindow.applyPrefill(state.form);
     state.form.elements.name.focus();
+  }
+
+  /**
+   * Fill name and email only when the opener posts them to this origin.
+   *
+   * :param form: The details form, if it already exists.
+   */
+  static applyPrefill(form) {
+    const data = WriteWindow.pendingPrefill;
+    if (!data || !form?.elements) return;
+    if (form.elements.name) form.elements.name.value = data.name;
+    if (form.elements.email) form.elements.email.value = data.email;
+    WriteWindow.pendingPrefill = null;
   }
 
   /** @return {HTMLElement} The site header. */
@@ -290,4 +307,17 @@ export class WriteWindow {
     line.hidden = true;
     return line;
   }
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("message", (event) => {
+    if (!BRAND.callers.includes(event.origin)) return;
+    const data = event.data;
+    if (!data || data.type !== "role-desk-prefill") return;
+    WriteWindow.pendingPrefill = {
+      name: String(data.name || "").slice(0, 80),
+      email: String(data.email || "").slice(0, 120),
+    };
+    WriteWindow.applyPrefill(document.querySelector("form"));
+  });
 }

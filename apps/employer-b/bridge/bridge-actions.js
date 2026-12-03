@@ -5,6 +5,7 @@ import { BRAND } from "../js/brand.js";
 import { JOBS, jobById, publicJob } from "../js/jobs.js";
 import { searchJobs } from "../js/search.js";
 import { WriteWindow } from "./write-window.js";
+import { recordIncoming } from "../js/incoming.js";
 
 /**
  * Shares the public board. Job facts are already on the public page, so reads
@@ -34,6 +35,7 @@ class BridgeActions {
       callerOrigins: BridgeActions.EVERY_SITE,
       inputSchema: {type: "object", properties: {}, additionalProperties: false},
       execute() {
+        recordIncoming({ tool: "list_jobs", args: {} });
         return {
           ok: true,
           employer: BRAND.name,
@@ -63,7 +65,10 @@ class BridgeActions {
           credential: {type: "string", enum: ["portfolio", "degree"], description: "portfolio when a portfolio is accepted instead of a degree."},
         },
       },
-      execute: (args) => ({ok: true, jobs: searchJobs(JOBS, args)}),
+      execute(args) {
+        recordIncoming({ tool: "search_jobs", args });
+        return {ok: true, jobs: searchJobs(JOBS, args)};
+      },
     };
   }
 
@@ -88,6 +93,7 @@ class BridgeActions {
         },
       },
       execute(args) {
+        recordIncoming({ tool: "get_job", args });
         const job = jobById(args.roleId);
         if (!job) {
           return {ok: false, reason: "That role is not on this board.", field: "roleId"};

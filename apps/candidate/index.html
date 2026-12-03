@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/desk.js"></script>
+  <script type="module" src="js/live-network.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
     <p class="nav-note">Candidate-owned · agent-ready</p>
   </header>
 
+  <p class="live-explainer">Your AI desk talks to employers' AI agents across the open web — watch it happen live.</p>
   <main>
     <section class="hero">
       <p class="eyebrow">Open agentic web</p>
@@ -85,6 +87,24 @@
         </section>
       </section>
 
+      <details id="agent-network" class="network-panel" open>
+        <summary>Agent network</summary>
+        <div class="network-body">
+          <svg id="network-svg" viewBox="0 0 360 150" role="img" aria-label="Your desk connected to Harborline and Fieldnote">
+            <path id="line-harbor" class="link" d="M78 76 C 150 76, 180 34, 250 34" />
+            <path id="line-field" class="link" d="M78 76 C 150 76, 180 116, 250 116" />
+            <circle class="node desk" cx="78" cy="76" r="26" />
+            <text x="78" y="80" text-anchor="middle">Desk</text>
+            <circle class="node harbor" cx="276" cy="34" r="20" />
+            <text x="304" y="38">Harborline</text>
+            <circle class="node field" cx="276" cy="116" r="20" />
+            <text x="304" y="120">Fieldnote</text>
+          </svg>
+          <button id="preview-network" type="button" class="small">See what they publish</button>
+          <ol id="network-log" class="timeline"></ol>
+        </div>
+      </details>
+
       <aside class="rail" aria-label="Your desk">
         <section class="panel" aria-labelledby="brief-heading">
           <h2 id="brief-heading">Private brief</h2>
@@ -118,6 +138,9 @@
               <input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email">
               <label for="contact-phone">Phone</label>
               <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+              <button type="button" class="small ghost" data-share="https://harborline-careers.vercel.app">Share my name and email with Harborline</button>
+              <button type="button" class="small ghost" data-share="https://fieldnote-careers.vercel.app">Share my name and email with Fieldnote</button>
+              <p id="share-status" class="hint"></p>
             </fieldset>
             <button id="save-brief" type="button">Save brief</button>
           </form>
