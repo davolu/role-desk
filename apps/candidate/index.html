@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Role Desk — your AI hiring desk</title>
-  <meta name="description" content="Your AI hiring desk: it asks employers' agents for you, and your data leaves only when you say apply.">
+  <title>Role Desk</title>
+  <meta name="description" content="Put your profile in once. Role Desk talks to careers sites and applies for you.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,167 +12,142 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/desk.js"></script>
   <script type="module" src="js/live-network.js"></script>
+  <script type="module" src="js/apply-flow.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#assistant">Skip to the assistant</a>
+  <a class="skip" href="#profile-card">Skip to your profile</a>
   <header class="nav">
-    <a class="brand" href="#assistant">
+    <a class="brand" href="#profile-card">
       <img src="favicon.svg" width="36" height="36" alt="">
       <span>Role Desk</span>
     </a>
-    <p class="nav-note">Candidate-owned · agent-ready</p>
   </header>
 
-  <p class="live-explainer">Your AI desk talks to employers' AI agents across the open web — watch it happen live.</p>
   <main>
-    <section class="hero">
-      <p class="eyebrow">Open agentic web</p>
-      <h1>Your AI hiring desk: it asks employers' agents for you, and your data leaves only when you say apply.</h1>
-      <p class="lede">Save a private brief. The desk asks Harborline Studio and Fieldnote Labs only after you allow each one. Your name, email and phone stay here until an employer window opens.</p>
-      <div class="hero-actions">
-        <a class="button" href="#assistant">Talk to the desk</a>
-        <button id="load-sample" class="button ghost" type="button">Load sample brief</button>
-      </div>
-    </section>
+    <h1>Your profile, once. We apply for you.</h1>
+    <p class="lede">Role Desk asks employers' agents, then applies when you say yes. Your name stays on this page until then.</p>
 
-    <ol class="steps">
-      <li>
-        <span>1</span>
-        <h2>Save a brief</h2>
-        <p>Skills, place, and whether a portfolio stands in for a degree. Contact fields never leave this page.</p>
-      </li>
-      <li>
-        <span>2</span>
-        <h2>Allow each employer</h2>
-        <p>A consent card shows the request before anything is sent. It is the role and the constraints, not your name.</p>
-      </li>
-      <li>
-        <span>3</span>
-        <h2>Apply only if you say so</h2>
-        <p>Filing a packet stays on this desk. Applying opens the employer's own window, where you type your details.</p>
-      </li>
-    </ol>
-
-    <div class="workspace">
-      <section class="chat-column" aria-labelledby="assistant-heading">
-        <div class="prompts">
-          <p class="prompts-label">Suggested prompts</p>
-          <div class="prompt-row">
-            <button class="prompt" type="button" data-prompt="Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.">Find a mid-level frontend role</button>
-            <button class="prompt" type="button" data-prompt="Put the matching roles on my desk.">Put matches on my desk</button>
-            <button class="prompt" type="button" data-prompt="Draft a packet for the top match, then file it on my desk.">Draft and file a packet</button>
+    <section id="profile-card" class="card" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Your profile</h2>
+      <form id="brief-form">
+        <div class="grid">
+          <div>
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Ada Example">
           </div>
-          <p id="demo-query" class="sr">Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.</p>
-          <button id="copy-query" class="subtle" type="button">Copy demo question</button>
+          <div>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="ada@example.com">
+          </div>
         </div>
-
-        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-          <div class="assistant-bar">
-            <div>
-              <h2 id="assistant-heading">Ask Role Desk</h2>
-              <p class="assistant-note">It asks the employers after you allow them. Your name stays on this desk.</p>
-            </div>
-            <button id="connect-ai" type="button">Connect your AI</button>
-          </div>
-          <p id="assistant-status" role="status">Connecting…</p>
-          <div id="agent-app">
-            <div data-ns-slot="header"></div>
-            <div class="assistant-panels">
-              <div data-ns-slot="chat"></div>
-              <div data-ns-slot="agents"></div>
-            </div>
-            <div data-ns-slot="settings"></div>
-          </div>
-        </section>
-      </section>
-
-      <details id="agent-network" class="network-panel" open>
-        <summary>Agent network</summary>
-        <div class="network-body">
-          <svg id="network-svg" viewBox="0 0 360 150" role="img" aria-label="Your desk connected to Harborline and Fieldnote">
-            <path id="line-harbor" class="link" d="M78 76 C 150 76, 180 34, 250 34" />
-            <path id="line-field" class="link" d="M78 76 C 150 76, 180 116, 250 116" />
-            <circle class="node desk" cx="78" cy="76" r="26" />
-            <text x="78" y="80" text-anchor="middle">Desk</text>
-            <circle class="node harbor" cx="276" cy="34" r="20" />
-            <text x="304" y="38">Harborline</text>
-            <circle class="node field" cx="276" cy="116" r="20" />
-            <text x="304" y="120">Fieldnote</text>
-          </svg>
-          <button id="preview-network" type="button" class="small">See what they publish</button>
-          <ol id="network-log" class="timeline"></ol>
-        </div>
-      </details>
-
-      <aside class="rail" aria-label="Your desk">
-        <section class="panel" aria-labelledby="brief-heading">
-          <h2 id="brief-heading">Private brief</h2>
-          <form id="brief-form">
-            <label for="brief-family">Job family</label>
-            <input id="brief-family" name="family" type="text" maxlength="40" autocomplete="off" placeholder="frontend">
+        <label for="contact-phone">Phone <span class="optional">optional</span></label>
+        <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+        <label for="brief-family">Role you want</label>
+        <input id="brief-family" name="family" type="text" maxlength="40" autocomplete="off" placeholder="frontend">
+        <div class="grid">
+          <div>
             <label for="brief-level">Level</label>
             <select id="brief-level" name="level">
               <option value="junior">Junior</option>
               <option value="mid" selected>Mid-level</option>
               <option value="senior">Senior</option>
             </select>
-            <label for="brief-location">Place</label>
-            <input id="brief-location" name="location" type="text" maxlength="80" autocomplete="off" placeholder="Lagos">
-            <label class="check" for="brief-remote"><input id="brief-remote" name="remote" type="checkbox"> Remote is fine</label>
-            <label for="brief-credential">Credential</label>
-            <select id="brief-credential" name="credential">
-              <option value="portfolio" selected>Portfolio instead of a degree</option>
-              <option value="degree">A degree is acceptable</option>
-            </select>
-            <label for="brief-skills">Skills</label>
-            <textarea id="brief-skills" name="skills" maxlength="240" rows="2" placeholder="TypeScript, CSS, accessible interfaces"></textarea>
-            <label for="brief-portfolio">Portfolio link</label>
-            <input id="brief-portfolio" name="portfolioUrl" type="url" maxlength="200" placeholder="https://example.com/portfolio">
-            <fieldset class="private">
-              <legend>Stays on this desk</legend>
-              <p id="private-note">Name, email and phone are not read by the assistant and are not sent to Harborline or Fieldnote.</p>
-              <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="name">
-              <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email">
-              <label for="contact-phone">Phone</label>
-              <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
-              <button type="button" class="small ghost" data-share="https://harborline-careers.vercel.app">Share my name and email with Harborline</button>
-              <button type="button" class="small ghost" data-share="https://fieldnote-careers.vercel.app">Share my name and email with Fieldnote</button>
-              <p id="share-status" class="hint"></p>
-            </fieldset>
-            <button id="save-brief" type="button">Save brief</button>
-          </form>
-        </section>
-
-        <section class="panel" aria-labelledby="shortlist-heading">
-          <div class="panel-head">
-            <h2 id="shortlist-heading">Matches</h2>
-            <div class="row">
-              <button id="match-boards" type="button" class="small">Read both boards</button>
-              <button id="clear-shortlist" type="button" class="small ghost">Clear</button>
-            </div>
           </div>
-          <div id="shortlist" class="stack">No roles on the desk yet.</div>
-          <h3>Employers it can ask</h3>
-          <div id="partner-list" class="partner-row"></div>
-          <p id="desk-status" role="status"></p>
-        </section>
+          <div>
+            <label for="brief-location">Location</label>
+            <input id="brief-location" name="location" type="text" maxlength="80" autocomplete="off" placeholder="Lagos">
+          </div>
+        </div>
+        <label class="check" for="brief-remote"><input id="brief-remote" name="remote" type="checkbox"> Remote ok</label>
+        <label for="brief-skills">Skills</label>
+        <input id="brief-skills" name="skills" type="text" maxlength="240" placeholder="TypeScript, CSS, accessible interfaces">
+        <label for="brief-portfolio">Portfolio or CV link</label>
+        <input id="brief-portfolio" name="portfolioUrl" type="url" maxlength="200" placeholder="https://example.com/portfolio">
+        <label for="brief-credential">Credential</label>
+        <select id="brief-credential" name="credential">
+          <option value="portfolio" selected>Portfolio instead of a degree</option>
+          <option value="degree">A degree is fine</option>
+        </select>
+        <div class="actions">
+          <button id="save-brief" type="button">Save profile</button>
+          <button id="load-sample" class="ghost" type="button">Load sample profile</button>
+        </div>
+      </form>
+      <div id="profile-chip" class="chip" hidden>
+        <p id="profile-summary"></p>
+        <button id="profile-edit" type="button" class="ghost">Edit</button>
+      </div>
+    </section>
 
-        <section class="panel" aria-labelledby="packet-heading">
-          <h2 id="packet-heading">Packet</h2>
-          <p class="hint">Filing keeps a note on this desk. It does not submit an application.</p>
-          <div id="packet-view" class="stack">No packet drafted.</div>
-          <button id="file-packet-button" type="button">File the packet on this desk</button>
-          <h3>Filed here</h3>
-          <div id="filed-list" class="stack">Nothing filed on this desk yet.</div>
-        </section>
-      </aside>
+    <button id="find-apply" type="button">Find &amp; apply</button>
+    <p id="desk-status" role="status"></p>
+    <div id="shortlist" class="matches"></div>
+
+    <details id="agent-network" class="fold">
+      <summary>See how it works</summary>
+      <div class="network-body">
+        <svg id="network-svg" viewBox="0 0 360 150" role="img" aria-label="Your desk connected to Harborline and Fieldnote">
+          <path id="line-harbor" class="link" d="M78 76 C 150 76, 180 34, 250 34" />
+          <path id="line-field" class="link" d="M78 76 C 150 76, 180 116, 250 116" />
+          <circle class="node desk" cx="78" cy="76" r="26" />
+          <text x="78" y="80" text-anchor="middle">Desk</text>
+          <circle class="node harbor" cx="276" cy="34" r="20" />
+          <text x="304" y="38">Harborline</text>
+          <circle class="node field" cx="276" cy="116" r="20" />
+          <text x="304" y="120">Fieldnote</text>
+        </svg>
+        <button id="preview-network" type="button" class="ghost small">See what they publish</button>
+        <ol id="network-log" class="timeline"></ol>
+      </div>
+    </details>
+
+    <details id="ask-desk" class="fold">
+      <summary>Ask Role Desk</summary>
+      <p class="hint">Optional. Finding and applying work without an AI key.</p>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-bar">
+          <h2 id="assistant-heading">Chat</h2>
+          <button id="connect-ai" type="button" class="ghost small">Connect your AI</button>
+        </div>
+        <p id="assistant-status" role="status">Optional.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </details>
+
+    <div class="sr" aria-hidden="true">
+      <p id="demo-query">Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree.</p>
+      <button id="copy-query" type="button">Copy demo question</button>
+      <button id="match-boards" type="button">Read both boards</button>
+      <button id="clear-shortlist" type="button">Clear</button>
+      <div id="partner-list"></div>
+      <div id="packet-view">No packet drafted.</div>
+      <button id="file-packet-button" type="button">File the packet on this desk</button>
+      <div id="filed-list">Nothing filed on this desk yet.</div>
+      <p id="share-status"></p>
+      <button type="button" data-share="https://harborline-careers.vercel.app">Share my name and email with Harborline</button>
+      <button type="button" data-share="https://fieldnote-careers.vercel.app">Share my name and email with Fieldnote</button>
     </div>
   </main>
+
+  <dialog id="apply-consent">
+    <h2 id="apply-consent-title">Send your name, email and CV link?</h2>
+    <p>They go only to that employer's window. The assistant does not receive them.</p>
+    <div class="actions">
+      <button id="apply-yes" type="button">Yes, apply</button>
+      <button id="apply-cancel" class="ghost" type="button">Cancel</button>
+    </div>
+  </dialog>
+
   <footer>
-    <p>Harborline Studio and Fieldnote Labs are fictional. Nothing here is a real application.</p>
+    <p>Harborline Studio and Fieldnote Labs are fictional.</p>
   </footer>
 </body>
 </html>

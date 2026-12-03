@@ -98,9 +98,13 @@ export class WriteWindow {
   static applyPrefill(form) {
     const data = WriteWindow.pendingPrefill;
     if (!data || !form?.elements) return;
-    if (form.elements.name) form.elements.name.value = data.name;
-    if (form.elements.email) form.elements.email.value = data.email;
+    if (form.elements.name) form.elements.name.value = data.name || "";
+    if (form.elements.email) form.elements.email.value = data.email || "";
+    if (form.elements.phone && data.phone) form.elements.phone.value = data.phone;
+    if (form.elements.portfolioUrl && data.portfolioUrl) form.elements.portfolioUrl.value = data.portfolioUrl;
+    const auto = Boolean(data.auto);
     WriteWindow.pendingPrefill = null;
+    if (auto && typeof form.requestSubmit === "function") form.requestSubmit();
   }
 
   /** @return {HTMLElement} The site header. */
@@ -317,6 +321,9 @@ if (typeof window !== "undefined") {
     WriteWindow.pendingPrefill = {
       name: String(data.name || "").slice(0, 80),
       email: String(data.email || "").slice(0, 120),
+      phone: String(data.phone || "").slice(0, 40),
+      portfolioUrl: String(data.portfolioUrl || "").slice(0, 200),
+      auto: Boolean(data.auto),
     };
     WriteWindow.applyPrefill(document.querySelector("form"));
   });

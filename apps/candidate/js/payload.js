@@ -18,13 +18,19 @@ export function payloadHasPersonalData(value) {
 /**
  * The message posted only to an employer window after the visitor agrees to share.
  *
- * :param contact: Name and email from this desk.
- * :return: A message with those two fields, nothing else.
+ * :param contact: Name, email, and optional phone, portfolio link, and auto flag.
+ * :return: A message for that window. It is never a tool result.
  */
 export function prefillMessage(contact) {
-  return {
+  const message = {
     type: "role-desk-prefill",
     name: String(contact?.name || "").slice(0, 80),
     email: String(contact?.email || "").slice(0, 120),
   };
+  const phone = String(contact?.phone || "").trim().slice(0, 40);
+  const portfolio = String(contact?.portfolioUrl || "").trim().slice(0, 200);
+  if (phone) message.phone = phone;
+  if (portfolio) message.portfolioUrl = portfolio;
+  if (contact?.auto) message.auto = true;
+  return message;
 }

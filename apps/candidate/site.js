@@ -47,7 +47,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Connect a key to start."
+        ? "Optional. Add a key if you want to chat."
         : "Ready.";
       if (!needsKey) {
         AssistantMount.greet();

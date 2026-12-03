@@ -11,6 +11,19 @@ const COLORS = {
   "Fieldnote Labs": "#145c38",
 };
 
+const shared = new Map();
+
+/**
+ * Remember contact for one employer origin. The next window opened on that
+ * origin receives it. Tool results never do.
+ *
+ * :param origin: The employer origin.
+ * :param contact: Name, email, and optional portfolio link.
+ */
+export function armPrefill(origin, contact) {
+  shared.set(origin, contact);
+}
+
 if (typeof window !== "undefined") {
   installPrefill();
   installFetchWatch();
@@ -22,7 +35,6 @@ if (typeof window !== "undefined") {
  * employer's apply window. Nothing here is written into a tool result.
  */
 function installPrefill() {
-  const shared = new Map();
   const nativeOpen = window.open.bind(window);
   window.open = (url, target, features) => {
     const popup = nativeOpen(url, target, features);
@@ -37,6 +49,7 @@ function installPrefill() {
         send();
         setTimeout(send, 400);
         setTimeout(send, 1200);
+        setTimeout(send, 2500);
       }
     } catch { /* not a URL */ }
     return popup;
@@ -154,7 +167,7 @@ function installPanel() {
     if (!log) return;
     log.replaceChildren();
     if (!steps.length) {
-      log.append(item("Waiting", "Allow a consent card, or press See what they publish. Nothing is contacted before that.", null));
+      log.append(item("Waiting", "Press Find & apply. Nothing is contacted before that.", null));
       return;
     }
     for (const step of steps) log.append(item(step.title, step.summary, step.raw));
@@ -169,7 +182,7 @@ function installPanel() {
   };
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    if (!target?.closest("#preview-network, .prompt, #connect-ai, #talk, [data-share]")) return;
+    if (!target?.closest("#preview-network, #find-apply, .prompt, #connect-ai, #talk, [data-share]")) return;
     for (const partner of PARTNERS) openListener(new URL(partner.href).origin);
   }, true);
   document.addEventListener("desk-http", (event) => {
@@ -180,6 +193,16 @@ function installPanel() {
       title: path.includes("well-known") ? `Discovery · ${partner.name}` : `Network file · ${partner.name}`,
       summary: `${path} · ${status} · ${ms} ms. ${clean(body || { url, status })}`,
       raw: body || { url, status, ms },
+    });
+  });
+  document.addEventListener("desk-search", (event) => {
+    const { partner, payload, count } = event.detail || {};
+    const personal = payloadHasPersonalData(payload);
+    push({
+      partner,
+      title: `Search jobs · ${partner?.name || "employer"}`,
+      summary: `${count || 0} roles. ${personal ? "Personal data is in this payload." : "No name, email, or phone in this payload."}`,
+      raw: payload,
     });
   });
   document.addEventListener("desk-manifest", (event) => {

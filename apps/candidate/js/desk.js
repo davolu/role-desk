@@ -33,6 +33,8 @@ export class DeskPage {
     this.filed = [];
     this.version = 0;
     this.status = "";
+    this.applied = {};
+    this.editing = false;
     this.load();
   }
 
@@ -282,6 +284,7 @@ export class DeskPage {
    * :return: The updated public state.
    */
   loadSample() {
+    this.editing = false;
     return this.setBrief(sampleBrief());
   }
 
@@ -311,7 +314,40 @@ export class DeskPage {
       email: form.email.slice(0, 120),
       phone: form.phone.slice(0, 40),
     };
+    this.editing = false;
     return this.setBrief(brief);
+  }
+
+  /**
+   * Save the profile, then read both public boards and rank them here.
+   * No model key is required. Contact is not included in the requests.
+   *
+   * :return: A promise of the public state, or a refusal.
+   */
+  async findAndApply() {
+    if (this.editing || !briefIsSaved(this.brief)) {
+      const saved = this.saveBriefFromForm();
+      if (!saved.ok) return saved;
+    }
+    this.status = "Asking Harborline and Fieldnote…";
+    this.render();
+    for (const partner of PARTNERS) {
+      const origin = new URL(partner.href).origin;
+      try { await fetch(`${origin}/agent-manifest.json`); } catch { /* the board read reports this */ }
+    }
+    const result = await this.matchBoards();
+    if (result?.ok) {
+      this.status = `${this.shortlist.length} roles. Best match first.`;
+      this.render();
+      const sentence = partnerRequest(this.brief);
+      for (const partner of PARTNERS) {
+        const count = this.shortlist.filter((role) => role.employer === partner.name).length;
+        document.dispatchEvent(new CustomEvent("desk-search", {
+          detail: { partner, payload: { request: sentence }, count },
+        }));
+      }
+    }
+    return result;
   }
 
   /**
@@ -410,8 +446,8 @@ export class DeskPage {
         : "No roles on the desk yet.";
       shortlist.textContent = summary;
       paint(shortlist, this.shortlist.length
-        ? this.shortlist.map(roleCard)
-        : [note("No roles on the desk yet. Load the sample brief, then try a suggested prompt.")]);
+        ? this.shortlist.map((role) => roleCard(role, this.applied[role.id]))
+        : []);
     }
     if (packet) {
       const summary = this.packet
@@ -442,6 +478,22 @@ export class DeskPage {
         return link;
       }));
     }
+    const form = document.getElementById("brief-form");
+    const chip = document.getElementById("profile-chip");
+    const summary = document.getElementById("profile-summary");
+    if (form && chip) {
+      const saved = briefIsSaved(this.brief) && !this.editing;
+      form.hidden = saved;
+      chip.hidden = !saved;
+      if (summary) {
+        const who = this.contact.name || "Profile saved";
+        const want = [this.brief.level, this.brief.family].filter(Boolean).join(" ");
+        const place = this.brief.remote
+          ? (this.brief.location ? `${this.brief.location}, remote` : "remote")
+          : this.brief.location;
+        summary.textContent = [who, want, place].filter(Boolean).join(" · ");
+      }
+    }
   }
 
   /**
@@ -460,7 +512,17 @@ export class DeskPage {
       });
     };
     on("save-brief", () => this.saveBriefFromForm());
-    on("load-sample", () => this.loadSample());
+    on("load-sample", () => {
+      this.contact = {name: "Ada Example", email: "ada@example.com", phone: ""};
+      this.loadSample();
+    });
+    on("profile-edit", () => {
+      this.editing = true;
+      this.render();
+    });
+    on("find-apply", () => {
+      this.findAndApply();
+    });
     on("match-boards", () => {
       this.matchBoards();
     });
@@ -557,7 +619,7 @@ function note(text) {
  * :param role: A shortlisted role.
  * :return: A job card.
  */
-function roleCard(role) {
+function roleCard(role, reference) {
   const card = el("article", "", "job-card");
   const head = el("div", "", "job-card-head");
   head.append(el("span", monogram(role.employer), "logo"), (() => {
@@ -566,13 +628,17 @@ function roleCard(role) {
     return titles;
   })());
   const place = [role.location, role.remote ? "Remote" : ""].filter(Boolean).join(" · ");
-  const tags = el("div", "", "tags");
-  for (const label of [role.level, role.credential === "portfolio" ? "Portfolio ok" : "Degree", role.band].filter(Boolean)) {
-    tags.append(el("span", label, "tag"));
+  card.append(head, el("p", place, "meta"));
+  if (role.reasons?.length) card.append(el("p", role.reasons[0], "why"));
+  if (reference) {
+    card.append(el("p", `Applied ✓ Reference ${reference}`, "applied"));
+  } else {
+    const apply = el("button", "Apply for me", "apply");
+    apply.type = "button";
+    apply.dataset.apply = role.id;
+    apply.dataset.employer = role.employer || "";
+    card.append(apply);
   }
-  for (const skill of role.skills || []) tags.append(el("span", skill, "tag muted"));
-  card.append(head, el("p", place, "meta"), tags);
-  if (role.reasons?.length) card.append(el("p", role.reasons.slice(0, 2).join(" "), "why"));
   return card;
 }
 
