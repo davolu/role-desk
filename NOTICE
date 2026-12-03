@@ -1,0 +1,11 @@
+Role Desk
+Copyright 2026 David Oluyale
+
+This product includes the browser runtime from the agentify-website skill in
+https://github.com/cognizant-ai-labs/agentic-web , which is a patched copy of
+the nsDeploy browser runtime (https://github.com/cognizant-ai-lab/nsdeploy),
+Apache License 2.0. See vendor/agentify-website/runtime/LICENSE.txt and each
+app's runtime/LICENSE.txt.
+
+The build and check scripts under vendor/agentify-website/scripts are from
+that same skill and are used unchanged.

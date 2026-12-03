@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborline Studio — careers</title>
+  <meta name="description" content="Careers at Harborline Studio, a fictional product studio. Search public roles and submit a demo application.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/careers.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#filters">Skip to search</a>
+  <header class="top">
+    <div class="brand">
+      <img src="favicon.svg" width="40" height="40" alt="">
+      <div>
+        <p class="eyebrow">Fictional studio</p>
+        <h1>Harborline Studio</h1>
+      </div>
+    </div>
+    <p class="lede">Harborline builds civic software for coastal cities. These roles are a demo board. A portfolio can stand in for a degree where the role says so.</p>
+  </header>
+  <main>
+    <section id="filters" class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">Open roles</h2>
+      <div class="filters">
+        <label for="filter-query">Words</label>
+        <input id="filter-query" type="search" maxlength="80">
+        <label for="filter-level">Level</label>
+        <select id="filter-level">
+          <option value="">Any</option>
+          <option value="junior">Junior</option>
+          <option value="mid">Mid-level</option>
+          <option value="senior">Senior</option>
+        </select>
+        <label for="filter-remote">Remote</label>
+        <select id="filter-remote">
+          <option value="">Any</option>
+          <option value="yes">Remote</option>
+          <option value="no">Not remote</option>
+        </select>
+        <label for="filter-location">Place contains</label>
+        <input id="filter-location" type="text" maxlength="80">
+        <label for="filter-credential">Credential</label>
+        <select id="filter-credential">
+          <option value="">Any</option>
+          <option value="portfolio">Portfolio instead of a degree</option>
+          <option value="degree">Degree required</option>
+        </select>
+        <button id="search-jobs" type="button">Search roles</button>
+      </div>
+      <pre id="job-list"></pre>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading">Role</h2>
+        <pre id="job-detail">Choose a role to read what it asks for.</pre>
+        <h3 id="policies-heading">What this board will not do</h3>
+        <p id="policies"></p>
+      </section>
+      <section class="panel" aria-labelledby="apply-heading">
+        <h2 id="apply-heading">Demo application</h2>
+        <p class="hint">Submitting here stays in this browser. It is not a real hire, and it cannot be withdrawn in this demo.</p>
+        <form id="apply-form">
+          <label for="apply-role">Role</label>
+          <select id="apply-role" name="roleId">
+            <option value="hl-frontend-mid">Mid-level Frontend Engineer</option>
+            <option value="hl-visual-senior">Senior Visual Systems Designer</option>
+            <option value="hl-product-lagos">Product Engineer</option>
+          </select>
+          <label for="apply-name">Name</label>
+          <input id="apply-name" name="name" type="text" maxlength="80" autocomplete="name">
+          <label for="apply-email">Email</label>
+          <input id="apply-email" name="email" type="email" maxlength="120" autocomplete="email">
+          <label for="apply-phone">Phone, optional</label>
+          <input id="apply-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+          <label for="apply-portfolio">Portfolio link, optional</label>
+          <input id="apply-portfolio" name="portfolioUrl" type="url" maxlength="200">
+          <button id="apply-button" type="submit">Submit the application</button>
+        </form>
+        <p id="apply-status" role="status"></p>
+        <h3>Submitted in this browser</h3>
+        <pre id="applications">No demo application yet.</pre>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Harborline</h2>
+      <p>The assistant can search these public roles, explain what a role asks for, and submit a demo application after you confirm.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Harborline Studio is fictional. It is not affiliated with any real employer. Demo applications never leave this browser.</p>
+  </footer>
+</body>
+</html>

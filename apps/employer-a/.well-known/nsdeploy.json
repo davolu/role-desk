@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harborline_careers",
+      "front_man": "careers_assistant",
+      "aliases": [
+        "harborline_careers",
+        "careers_assistant"
+      ],
+      "url": "harborline_careers"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

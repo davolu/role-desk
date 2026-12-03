@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": 101,
+      "title": "Interface Engineer",
+      "company_name": "Paper Lantern",
+      "absolute_url": "https://example.com/paper-lantern/jobs/101",
+      "location": { "name": "Remote" },
+      "departments": [{ "name": "Product" }],
+      "content": "<p>Build accessible interfaces. A portfolio is welcome.</p>"
+    },
+    {
+      "id": 102,
+      "title": "Research Writer",
+      "company_name": "Paper Lantern",
+      "absolute_url": "https://example.com/paper-lantern/jobs/102",
+      "location": { "name": "Lagos" },
+      "departments": [{ "name": "Research" }],
+      "content": "<p>Write field notes.</p>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@role-desk/careers-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate an open agentic career site from a public Greenhouse or Workable job board.",
+  "bin": {
+    "careers-kit": "./src/cli.ts"
+  },
+  "scripts": {
+    "generate": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  }
+}
