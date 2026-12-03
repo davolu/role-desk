@@ -4,61 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harborline Studio — careers</title>
-  <meta name="description" content="Careers at Harborline Studio, a fictional product studio. Search public roles and submit a demo application.">
+  <meta name="description" content="Careers at Harborline Studio, a fictional product studio. This site is agent-ready.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/careers.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#filters">Skip to search</a>
-  <header class="top">
-    <div class="brand">
+  <a class="skip" href="#filters">Skip to roles</a>
+  <header class="nav">
+    <a class="brand" href="#filters">
       <img src="favicon.svg" width="40" height="40" alt="">
-      <div>
-        <p class="eyebrow">Fictional studio</p>
-        <h1>Harborline Studio</h1>
-      </div>
-    </div>
-    <p class="lede">Harborline builds civic software for coastal cities. These roles are a demo board. A portfolio can stand in for a degree where the role says so.</p>
+      <span>Harborline</span>
+    </a>
+    <span class="badge">This site is agent-ready</span>
   </header>
   <main>
+    <section class="hero">
+      <p class="eyebrow">Fictional studio · coastal product work</p>
+      <h1>Build the public face of civic software.</h1>
+      <p class="lede">Harborline designs interfaces for coastal cities. These roles are a demo board. Where a role says so, a portfolio stands in for a degree.</p>
+    </section>
+    <section class="values" aria-labelledby="values-heading">
+      <h2 id="values-heading">How the studio works</h2>
+      <div class="value-grid">
+        <article><h3>Public first</h3><p>Interfaces are for people who did not ask to learn our tools.</p></article>
+        <article><h3>Portfolio counts</h3><p>Shipped interface work can stand in for a degree, when the role says so.</p></article>
+        <article><h3>Remote, including Lagos</h3><p>Some roles are worldwide. The location line on each card is the source of truth.</p></article>
+      </div>
+    </section>
+    <section class="agent-ready" aria-labelledby="agent-heading">
+      <h2 id="agent-heading">This site talks to candidate agents</h2>
+      <p>Another agent site can search these public roles after you allow it. A demo application opens a window on Harborline, where you type your name and email. The other chat receives a reference, not those details.</p>
+    </section>
     <section id="filters" class="panel" aria-labelledby="search-heading">
       <h2 id="search-heading">Open roles</h2>
       <div class="filters">
         <label for="filter-query">Words</label>
-        <input id="filter-query" type="search" maxlength="80">
+        <input id="filter-query" type="search" maxlength="80" placeholder="frontend, design, Lagos">
         <label for="filter-level">Level</label>
-        <select id="filter-level">
-          <option value="">Any</option>
-          <option value="junior">Junior</option>
-          <option value="mid">Mid-level</option>
-          <option value="senior">Senior</option>
-        </select>
+        <select id="filter-level"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid-level</option><option value="senior">Senior</option></select>
         <label for="filter-remote">Remote</label>
-        <select id="filter-remote">
-          <option value="">Any</option>
-          <option value="yes">Remote</option>
-          <option value="no">Not remote</option>
-        </select>
+        <select id="filter-remote"><option value="">Any</option><option value="yes">Remote</option><option value="no">Not remote</option></select>
         <label for="filter-location">Place contains</label>
-        <input id="filter-location" type="text" maxlength="80">
+        <input id="filter-location" type="text" maxlength="80" placeholder="Lagos">
         <label for="filter-credential">Credential</label>
-        <select id="filter-credential">
-          <option value="">Any</option>
-          <option value="portfolio">Portfolio instead of a degree</option>
-          <option value="degree">Degree required</option>
-        </select>
+        <select id="filter-credential"><option value="">Any</option><option value="portfolio">Portfolio instead of a degree</option><option value="degree">Degree required</option></select>
         <button id="search-jobs" type="button">Search roles</button>
       </div>
-      <pre id="job-list"></pre>
+      <div id="job-list" class="cards"></div>
     </section>
-
     <div class="split">
       <section class="panel" aria-labelledby="detail-heading">
         <h2 id="detail-heading">Role</h2>
-        <pre id="job-detail">Choose a role to read what it asks for.</pre>
-        <h3 id="policies-heading">What this board will not do</h3>
+        <div id="job-detail" class="stack">Choose a role to read what it asks for.</div>
+        <h3>What this board will not do</h3>
         <p id="policies"></p>
       </section>
       <section class="panel" aria-labelledby="apply-heading">
@@ -83,15 +86,14 @@
         </form>
         <p id="apply-status" role="status"></p>
         <h3>Submitted in this browser</h3>
-        <pre id="applications">No demo application yet.</pre>
+        <div id="applications" class="stack">No demo application yet.</div>
       </section>
     </div>
-
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask Harborline</h2>
-      <p>The assistant can search these public roles, explain what a role asks for, and submit a demo application after you confirm.</p>
-      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <p>The assistant searches these public roles, explains what a role asks for, and submits a demo application after you confirm.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the provider you choose in AI model settings. You confirm anything that cannot be undone.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still search and apply on the page.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -102,8 +104,6 @@
       </div>
     </section>
   </main>
-  <footer>
-    <p>Harborline Studio is fictional. It is not affiliated with any real employer. Demo applications never leave this browser.</p>
-  </footer>
+  <footer><p>Harborline Studio is fictional. It is not a real employer.</p></footer>
 </body>
 </html>

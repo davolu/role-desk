@@ -4,61 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fieldnote Labs — careers</title>
-  <meta name="description" content="Careers at Fieldnote Labs, a fictional research software lab. Search public roles and submit a demo application.">
+  <meta name="description" content="Careers at Fieldnote Labs, a fictional research software lab. This site is agent-ready.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/careers.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <a class="skip" href="#filters">Skip to search</a>
-  <header class="top">
-    <p class="eyebrow">Fictional lab · notes from the field</p>
-    <div class="brand">
+  <a class="skip" href="#filters">Skip to roles</a>
+  <header class="nav">
+    <a class="brand" href="#filters">
       <img src="favicon.svg" width="36" height="36" alt="">
-      <h1>Fieldnote Labs</h1>
-    </div>
-    <p class="lede">Fieldnote writes research software and the interface kit around it. These roles are a demo board. Read the credential line: some roles take a portfolio, and some do not.</p>
+      <span>Fieldnote Labs</span>
+    </a>
+    <span class="badge">Agent-ready board</span>
   </header>
   <main>
-    <section id="filters" class="panel" aria-labelledby="search-heading">
+    <section class="hero">
+      <p class="kicker">Fictional lab · notes from the field</p>
+      <h1>Software for people who write things down.</h1>
+      <p class="lede">Fieldnote builds research software and the interface kit around it. Read each role: some take a portfolio, and some ask for a degree.</p>
+    </section>
+    <section class="values" aria-labelledby="values-heading">
+      <h2 id="values-heading">What the lab cares about</h2>
+      <ol>
+        <li><h3>Evidence</h3><p>Claims in the product should point at something a person can check.</p></li>
+        <li><h3>Quiet tools</h3><p>The interface should stay out of the way of the work.</p></li>
+        <li><h3>Clear limits</h3><p>A role is remote worldwide, or it is not. The card says which.</p></li>
+      </ol>
+    </section>
+    <section class="agent-ready">
+      <h2>This site is agent-ready</h2>
+      <p>A candidate's agent can ask this board about public roles. If they apply, Fieldnote opens its own window for the name and email. The other site's chat does not receive those details.</p>
+    </section>
+    <section id="filters" class="panel">
       <h2 id="search-heading">Roles on the board</h2>
       <div class="filters">
         <label for="filter-query">Words</label>
-        <input id="filter-query" type="search" maxlength="80">
+        <input id="filter-query" type="search" maxlength="80" placeholder="frontend, systems, London">
         <label for="filter-level">Level</label>
-        <select id="filter-level">
-          <option value="">Any</option>
-          <option value="junior">Junior</option>
-          <option value="mid">Mid-level</option>
-          <option value="senior">Senior</option>
-        </select>
+        <select id="filter-level"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid-level</option><option value="senior">Senior</option></select>
         <label for="filter-remote">Remote</label>
-        <select id="filter-remote">
-          <option value="">Any</option>
-          <option value="yes">Remote</option>
-          <option value="no">Not remote</option>
-        </select>
+        <select id="filter-remote"><option value="">Any</option><option value="yes">Remote</option><option value="no">Not remote</option></select>
         <label for="filter-location">Place contains</label>
-        <input id="filter-location" type="text" maxlength="80">
+        <input id="filter-location" type="text" maxlength="80" placeholder="Lagos">
         <label for="filter-credential">Credential</label>
-        <select id="filter-credential">
-          <option value="">Any</option>
-          <option value="portfolio">Portfolio instead of a degree</option>
-          <option value="degree">Degree required</option>
-        </select>
+        <select id="filter-credential"><option value="">Any</option><option value="portfolio">Portfolio instead of a degree</option><option value="degree">Degree required</option></select>
         <button id="search-jobs" type="button">Search roles</button>
       </div>
-      <pre id="job-list"></pre>
+      <div id="job-list" class="cards"></div>
     </section>
     <div class="split">
-      <section class="panel" aria-labelledby="detail-heading">
+      <section class="panel">
         <h2 id="detail-heading">Requirements</h2>
-        <pre id="job-detail">Choose a role to read what it asks for.</pre>
+        <div id="job-detail" class="stack">Choose a role to read what it asks for.</div>
         <h3>Limits</h3>
         <p id="policies"></p>
       </section>
-      <section class="panel" aria-labelledby="apply-heading">
+      <section class="panel">
         <h2 id="apply-heading">Demo application</h2>
         <p class="hint">This form records a demo in this browser. It does not reach a real hiring system, and it cannot be withdrawn here.</p>
         <form id="apply-form">
@@ -80,14 +86,14 @@
         </form>
         <p id="apply-status" role="status"></p>
         <h3>Submitted in this browser</h3>
-        <pre id="applications">No demo application yet.</pre>
+        <div id="applications" class="stack">No demo application yet.</div>
       </section>
     </div>
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask Fieldnote</h2>
-      <p>The assistant can search these public roles, explain what a role asks for, and submit a demo application after you confirm.</p>
-      <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <p>The assistant searches these public roles, explains requirements, and submits a demo application after you confirm.</p>
+      <p class="assistant-note">Your messages and the page data the assistant reads go to the provider you choose in AI model settings. You confirm anything that cannot be undone.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still search and apply on the page.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -98,8 +104,6 @@
       </div>
     </section>
   </main>
-  <footer>
-    <p>Fieldnote Labs is fictional. It is not affiliated with any real employer. Demo applications never leave this browser.</p>
-  </footer>
+  <footer><p>Fieldnote Labs is fictional. It is not a real employer.</p></footer>
 </body>
 </html>

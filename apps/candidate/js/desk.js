@@ -405,25 +405,42 @@ export class DeskPage {
     const status = document.getElementById("desk-status");
     const partners = document.getElementById("partner-list");
     if (shortlist) {
-      shortlist.textContent = this.shortlist.length
+      const summary = this.shortlist.length
         ? this.shortlist.map((role, index) => `${index + 1}. ${role.title} — ${role.employer} — score ${role.score}. ${(role.reasons || []).join(" ")}`).join("\n")
         : "No roles on the desk yet.";
+      shortlist.textContent = summary;
+      paint(shortlist, this.shortlist.length
+        ? this.shortlist.map(roleCard)
+        : [note("No roles on the desk yet. Load the sample brief, then try a suggested prompt.")]);
     }
     if (packet) {
-      packet.textContent = this.packet
+      const summary = this.packet
         ? `${this.packet.title} at ${this.packet.employer}\n${this.packet.note}`
         : "No packet drafted.";
+      packet.textContent = summary;
+      paint(packet, [this.packet
+        ? packetCard(this.packet)
+        : note("No packet drafted. Ask the assistant after a role is on the shortlist.")]);
     }
     if (filed) {
-      filed.textContent = this.filed.length
+      const summary = this.filed.length
         ? this.filed.map((item) => `${item.reference}: ${item.title} at ${item.employer}`).join("\n")
         : "Nothing filed on this desk yet.";
+      filed.textContent = summary;
+      paint(filed, this.filed.length
+        ? this.filed.map((item) => note(`${item.reference}: ${item.title} at ${item.employer}`))
+        : [note("Nothing filed on this desk yet.")]);
     }
     if (status) {
       status.textContent = this.status;
     }
     if (partners) {
       partners.textContent = PARTNERS.map((partner) => `${partner.name} ${partner.href}`).join("\n");
+      paint(partners, PARTNERS.map((partner) => {
+        const link = el("a", partner.name, "partner-chip");
+        link.href = partner.href;
+        return link;
+      }));
     }
   }
 
@@ -463,14 +480,107 @@ export class DeskPage {
     const copy = document.getElementById("copy-query");
     const query = document.getElementById("demo-query");
     if (copy && query) {
-      copy.addEventListener("click", () => {
-        const text = query.textContent.trim();
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-      });
+      copy.addEventListener("click", () => fillPrompt(query.textContent.trim()));
+    }
+    if (typeof document.querySelectorAll === "function") {
+      for (const button of document.querySelectorAll("[data-prompt]")) {
+        button.addEventListener("click", () => fillPrompt(button.getAttribute("data-prompt") || ""));
+      }
     }
   }
+}
+
+/**
+ * Put a suggested prompt in the chat box, or copy it if the assistant is not up.
+ *
+ * :param text: The prompt.
+ */
+function fillPrompt(text) {
+  const input = document.getElementById("ns-input");
+  if (input) {
+    input.value = text;
+    input.focus();
+    return;
+  }
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+}
+
+/**
+ * Replace the host's children in the browser. The text already stored on the
+ * host stays for the test stand-in, which reads that text rather than children.
+ *
+ * :param host: The element.
+ * :param nodes: The cards to show.
+ */
+function paint(host, nodes) {
+  if (typeof host.replaceChildren === "function") {
+    host.replaceChildren(...nodes);
+  }
+}
+
+/**
+ * :param tag: The tag name.
+ * :param text: The text.
+ * :param className: Optional class.
+ * :return: The element.
+ */
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+/**
+ * :param text: The message.
+ * :return: A quiet note.
+ */
+function note(text) {
+  return el("p", text, "empty-note");
+}
+
+/**
+ * :param role: A shortlisted role.
+ * :return: A job card.
+ */
+function roleCard(role) {
+  const card = el("article", "", "job-card");
+  const head = el("div", "", "job-card-head");
+  head.append(el("span", monogram(role.employer), "logo"), (() => {
+    const titles = el("div", "", "");
+    titles.append(el("h3", role.title), el("p", role.employer || "Employer", "employer"));
+    return titles;
+  })());
+  const place = [role.location, role.remote ? "Remote" : ""].filter(Boolean).join(" · ");
+  const tags = el("div", "", "tags");
+  for (const label of [role.level, role.credential === "portfolio" ? "Portfolio ok" : "Degree", role.band].filter(Boolean)) {
+    tags.append(el("span", label, "tag"));
+  }
+  for (const skill of role.skills || []) tags.append(el("span", skill, "tag muted"));
+  card.append(head, el("p", place, "meta"), tags);
+  if (role.reasons?.length) card.append(el("p", role.reasons.slice(0, 2).join(" "), "why"));
+  return card;
+}
+
+/**
+ * :param packet: The drafted packet.
+ * :return: A packet card.
+ */
+function packetCard(packet) {
+  const card = el("article", "", "job-card");
+  card.append(el("h3", packet.title), el("p", packet.employer, "employer"), el("p", packet.note, "why"));
+  return card;
+}
+
+/**
+ * :param name: An employer name.
+ * :return: One or two initials.
+ */
+function monogram(name) {
+  const parts = String(name || "R").split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] || "R") + (parts[1]?.[0] || "")).toUpperCase();
 }
 
 /**

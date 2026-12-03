@@ -183,11 +183,7 @@ export class CareersPage {
     if (remote === "no") query.remote = false;
     const result = this.searchJobs(query);
     const list = document.getElementById("job-list");
-    if (list) {
-      list.textContent = result.jobs.length
-        ? result.jobs.map((job) => `${job.title} — ${job.location}`).join("\n")
-        : "No roles match those filters.";
-    }
+    if (list) showJobs(list, result.jobs, "No roles match those filters.");
     return result;
   }
 
@@ -206,17 +202,23 @@ export class CareersPage {
       roleSelect.value = this.selectedId;
     }
     if (list && !list.dataset.filtered) {
-      list.textContent = JOBS.map((job) => `${job.title} — ${job.location}`).join("\n");
+      showJobs(list, JOBS, "No roles are published.");
     }
     if (detail) {
-      detail.textContent = selected
+      const summary = selected
         ? `${selected.title}\n${selected.location}\n${selected.requirements}\n${selected.band}`
         : "Choose a role to read what it asks for.";
+      detail.textContent = summary;
+      paint(detail, [selected ? detailCard(selected) : el("p", summary, "empty-note")]);
     }
     if (applications) {
-      applications.textContent = this.book.records.length
+      const summary = this.book.records.length
         ? this.book.records.map((record) => `${record.reference}: ${record.title} — ${record.name}`).join("\n")
         : "No demo application yet.";
+      applications.textContent = summary;
+      paint(applications, this.book.records.length
+        ? this.book.records.map((record) => el("p", `${record.reference}: ${record.title} — ${record.name}`, "receipt"))
+        : [el("p", "No demo application yet.", "empty-note")]);
     }
     if (status) {
       status.textContent = this.status;
@@ -256,6 +258,86 @@ export class CareersPage {
 /**
  * The one page object, shared by the page and the actions module.
  */
+/**
+ * Show roles as text first, then as cards in the browser.
+ *
+ * :param list: The list element.
+ * :param jobs: Raw or public roles.
+ * :param empty: The message when there are none.
+ */
+function showJobs(list, jobs, empty) {
+  const summary = jobs.length
+    ? jobs.map((job) => `${job.title} — ${job.location}`).join("\n")
+    : empty;
+  list.textContent = summary;
+  paint(list, jobs.length ? jobs.map(jobCard) : [el("p", empty, "empty-note")]);
+}
+
+/**
+ * :param host: The element.
+ * :param nodes: The nodes to show.
+ */
+function paint(host, nodes) {
+  if (typeof host.replaceChildren === "function") host.replaceChildren(...nodes);
+}
+
+/**
+ * :param tag: The tag name.
+ * :param text: The text.
+ * :param className: Optional class.
+ * :return: The element.
+ */
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+/**
+ * :param job: A role.
+ * :return: A card.
+ */
+function jobCard(job) {
+  const card = el("article", "", "job-card");
+  const head = el("div", "", "job-card-head");
+  head.append(el("span", monogram(job.title), "logo"));
+  const titles = el("div", "", "");
+  titles.append(el("h3", job.title), el("p", job.location || "", "meta"));
+  head.append(titles);
+  const tags = el("div", "", "tags");
+  tags.append(el("span", job.level || "role", "tag"));
+  tags.append(el("span", job.remote ? "Remote" : "On site", "tag"));
+  tags.append(el("span", job.credential === "portfolio" ? "Portfolio ok" : "Degree", "tag"));
+  if (job.band) tags.append(el("span", job.band, "tag muted"));
+  card.append(head, tags);
+  return card;
+}
+
+/**
+ * :param job: The selected role.
+ * :return: The detail card.
+ */
+function detailCard(job) {
+  const card = el("article", "", "detail-card");
+  card.append(
+    el("h3", job.title),
+    el("p", job.location, "meta"),
+    el("p", job.requirements, "why"),
+    el("p", job.band, "meta"),
+  );
+  return card;
+}
+
+/**
+ * :param name: A label.
+ * :return: Initials.
+ */
+function monogram(name) {
+  const parts = String(name || "H").split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] || "H") + (parts[1]?.[0] || "")).toUpperCase();
+}
+
 export class Careers {
   static page = new CareersPage();
 }
