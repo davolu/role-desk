@@ -3,9 +3,9 @@
 
 export const BRAND = {
   name: "Harborline Studio",
-  origin: "http://localhost:8081",
+  origin: "https://harborline-careers.vercel.app",
   prefix: "HL",
-  callers: ["http://127.0.0.1:8080"],
+  callers: ["https://role-desk-six.vercel.app"],
   policy: "A demo application stays in this browser. It is not sent to a real company and cannot be withdrawn here.",
   cannot: [
     "sponsor a visa",

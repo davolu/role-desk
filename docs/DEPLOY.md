@@ -2,11 +2,11 @@
 
 Each app is a static site and its own Vercel project. The repo root is not the deploy root.
 
-| Vercel project root | Site |
-| --- | --- |
-| `apps/candidate` | Role Desk |
-| `apps/employer-a` | Harborline Studio |
-| `apps/employer-b` | Fieldnote Labs |
+| Vercel project root | Site | Live URL |
+| --- | --- | --- |
+| `apps/candidate` | Role Desk | https://role-desk-six.vercel.app |
+| `apps/employer-a` | Harborline Studio | https://harborline-careers.vercel.app |
+| `apps/employer-b` | Fieldnote Labs | https://fieldnote-careers.vercel.app |
 
 Framework preset: Other. Build command: empty. Output directory: `.` (the project root you set above). No environment variables are required. Do not put an API key in the project.
 
@@ -27,27 +27,35 @@ Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none
 
 Do not send `X-Frame-Options` or a `frame-ancestors` policy that blocks `bridge/action-bridge.html`. Other agent sites load that page in a frame.
 
-## Wire the three public origins
+## Wired origins
 
-The committed partner URLs are loopback addresses so `check_partner.mjs` can pass on one machine. Before the public demo, point them at the three HTTPS origins and rebuild:
+The committed networks already call the live origins:
+
+- Desk `allowed_peers`: `https://harborline-careers.vercel.app` and `https://fieldnote-careers.vercel.app`
+- Partner tools: `https://harborline-careers.vercel.app/harborline_careers` and `https://fieldnote-careers.vercel.app/fieldnote_careers`
+- Employer apply windows accept only `https://role-desk-six.vercel.app`
+
+A push to `main` redeploys all three through the Vercel Git integration. If an origin changes, run:
 
 ```shell
 node scripts/wire-partners.mjs \
-  --desk https://YOUR-DESK.vercel.app \
-  --harborline https://YOUR-HARBORLINE.vercel.app \
-  --fieldnote https://YOUR-FIELDNOTE.vercel.app
+  --desk https://role-desk-six.vercel.app \
+  --harborline https://harborline-careers.vercel.app \
+  --fieldnote https://fieldnote-careers.vercel.app
 ```
 
-That rewrites the desk's partner tools, `link_labels` and `allowed_peers`, the employer `origin` values (role links and `jobs.json`), and the employer apply-window caller list (the desk origin only). Then it rebuilds the network files. Commit that result, or run it in the deploy checkout, and redeploy all three. The tool names stay `harborline_careers` and `fieldnote_careers` as long as those path names stay the same. The network URL is the origin plus that name, for example `https://YOUR-HARBORLINE.vercel.app/harborline_careers`.
+That rewrites the desk's partner tools, `link_labels` and `allowed_peers`, the employer `origin` values (role links and `jobs.json`), and the employer apply-window caller list (the desk origin only). Then it rebuilds the network files. The tool names stay `harborline_careers` and `fieldnote_careers` as long as those path names stay the same.
 
 Use HTTPS. Redirect any extra host name (`www`) to the one the partners name, so a call back to this site is the same origin.
 
 ## Check a deployed partner
 
 ```shell
-node vendor/agentify-website/scripts/check_partner.mjs https://YOUR-HARBORLINE.vercel.app/harborline_careers --origin https://YOUR-DESK.vercel.app
-node vendor/agentify-website/scripts/check_partner.mjs https://YOUR-FIELDNOTE.vercel.app/fieldnote_careers --origin https://YOUR-DESK.vercel.app
-node vendor/agentify-website/scripts/check_partner.mjs https://YOUR-DESK.vercel.app/desk
+node vendor/agentify-website/scripts/check_partner.mjs https://harborline-careers.vercel.app/harborline_careers --origin https://role-desk-six.vercel.app
+node vendor/agentify-website/scripts/check_partner.mjs https://fieldnote-careers.vercel.app/fieldnote_careers --origin https://role-desk-six.vercel.app
+node vendor/agentify-website/scripts/check_partner.mjs https://role-desk-six.vercel.app/desk
+node vendor/agentify-website/scripts/check_partner.mjs https://harborline-careers.vercel.app/harborline_careers
+node vendor/agentify-website/scripts/check_partner.mjs https://fieldnote-careers.vercel.app/fieldnote_careers
 ```
 
 ## Model access

@@ -14,7 +14,7 @@
     ],
     "band": "Published band set by the studio for a mid-level role",
     "requirements": "Three or more years shipping interfaces in TypeScript. A public portfolio of interface work is accepted instead of a degree. The role is remote worldwide, including Lagos. Accessible HTML and CSS are part of the work.",
-    "href": "http://localhost:8081/#hl-frontend-mid"
+    "href": "https://harborline-careers.vercel.app/#hl-frontend-mid"
   },
   {
     "id": "hl-visual-senior",
@@ -30,7 +30,7 @@
     ],
     "band": "Published band set by the studio for a senior role",
     "requirements": "Leads visual systems for product surfaces. The studio prefers a degree in design. The role is on site in Lisbon and is not remote.",
-    "href": "http://localhost:8081/#hl-visual-senior"
+    "href": "https://harborline-careers.vercel.app/#hl-visual-senior"
   },
   {
     "id": "hl-product-lagos",
@@ -46,6 +46,6 @@
     ],
     "band": "Published band set by the studio for a mid-level role",
     "requirements": "Builds product flows with the Lagos team, three days on site. A computer science degree is required. A portfolio alone is not enough for this role.",
-    "href": "http://localhost:8081/#hl-product-lagos"
+    "href": "https://harborline-careers.vercel.app/#hl-product-lagos"
   }
 ]

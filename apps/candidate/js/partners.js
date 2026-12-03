@@ -6,13 +6,13 @@
 export const PARTNERS = [
   {
     name: "Harborline Studio",
-    href: "http://localhost:8081/",
-    jobs: "http://localhost:8081/jobs.json",
+    href: "https://harborline-careers.vercel.app/",
+    jobs: "https://harborline-careers.vercel.app/jobs.json",
   },
   {
     name: "Fieldnote Labs",
-    href: "http://[::1]:8082/",
-    jobs: "http://[::1]:8082/jobs.json",
+    href: "https://fieldnote-careers.vercel.app/",
+    jobs: "https://fieldnote-careers.vercel.app/jobs.json",
   },
 ];
 

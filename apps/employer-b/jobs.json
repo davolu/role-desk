@@ -13,7 +13,7 @@
     ],
     "band": "Published band set by the lab for a mid-level role",
     "requirements": "Ships product UI in TypeScript. A public portfolio is accepted instead of a degree. Remote work is limited to Americas time zones, so Lagos is outside this role.",
-    "href": "http://[::1]:8082/#fn-frontend-americas"
+    "href": "https://fieldnote-careers.vercel.app/#fn-frontend-americas"
   },
   {
     "id": "fn-systems-remote",
@@ -30,7 +30,7 @@
     ],
     "band": "Published band set by the lab for a mid-level role",
     "requirements": "Keeps the lab's interface kit consistent. A public portfolio of interface work is accepted instead of a degree. The role is remote worldwide, including Lagos.",
-    "href": "http://[::1]:8082/#fn-systems-remote"
+    "href": "https://fieldnote-careers.vercel.app/#fn-systems-remote"
   },
   {
     "id": "fn-research-london",
@@ -45,6 +45,6 @@
     ],
     "band": "Published band set by the lab for a senior role",
     "requirements": "Builds research software with the London group. A doctorate is required. The role is on site in London and is not remote.",
-    "href": "http://[::1]:8082/#fn-research-london"
+    "href": "https://fieldnote-careers.vercel.app/#fn-research-london"
   }
 ]

@@ -23,8 +23,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://[::1]:8082"
+    "https://harborline-careers.vercel.app",
+    "https://fieldnote-careers.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

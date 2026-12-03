@@ -1,6 +1,6 @@
 # Devpost submission text
 
-Paste the sections below into the submission form. Replace the YOUR- links after the three sites are deployed, and replace the video link after the YouTube upload. Screenshots: the desk with a shortlist, a consent card, and an employer apply window.
+Paste the sections below into the submission form. Replace the video link after the YouTube upload. Screenshots: the desk with a shortlist, a consent card, and an employer apply window.
 
 ## Project name
 
@@ -26,11 +26,13 @@ Inference is bring-your-own-key. The settings panel supports Otari and OpenRoute
 
 ## Links to put on the form
 
-- Role Desk (public site): YOUR-DESK-URL
-- Harborline Studio: YOUR-HARBORLINE-URL
-- Fieldnote Labs: YOUR-FIELDNOTE-URL
+- Role Desk (public site): https://role-desk-six.vercel.app
+- Harborline Studio: https://harborline-careers.vercel.app
+- Fieldnote Labs: https://fieldnote-careers.vercel.app
 - Source: https://github.com/davolu/role-desk
-- Network URL for the desk: YOUR-DESK-URL/desk
+- Network URL for the desk: https://role-desk-six.vercel.app/desk
+- Harborline network: https://harborline-careers.vercel.app/harborline_careers
+- Fieldnote network: https://fieldnote-careers.vercel.app/fieldnote_careers
 - Video (under two minutes, your voice, the project in a browser): YOUR-YOUTUBE-URL
 
 ## Built with
@@ -39,4 +41,4 @@ HTML, CSS, JavaScript, TypeScript, the open agentic web profile (Neuro SAN HOCON
 
 ## Try it
 
-Open the desk. Load the sample brief. Add your own model key in AI model settings. Ask: "Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree." Allow each employer card. Ask to file a packet, then to apply. Complete the employer window. The kit's README explains how to generate a site from a public board.
+Open https://role-desk-six.vercel.app . Load the sample brief. Add your own model key in AI model settings. Ask: "Find me a mid-level frontend role, remote or Lagos, that accepts a portfolio instead of a degree." Allow each employer card. Ask to file a packet, then to apply. Complete the employer window. The kit's README explains how to generate a site from a public board.

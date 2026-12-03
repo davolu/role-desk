@@ -22,8 +22,8 @@
     },
 
     "link_labels": {
-        "http://localhost:8081/harborline_careers": "Harborline Studio",
-        "http://[::1]:8082/fieldnote_careers": "Fieldnote Labs"
+        "https://harborline-careers.vercel.app/harborline_careers": "Harborline Studio",
+        "https://fieldnote-careers.vercel.app/fieldnote_careers": "Fieldnote Labs"
     },
 
     "commondefs": {
@@ -100,8 +100,8 @@ How to work:
             "tools": [
                 "matcher",
                 "packet",
-                "http://localhost:8081/harborline_careers",
-                "http://[::1]:8082/fieldnote_careers"
+                "https://harborline-careers.vercel.app/harborline_careers",
+                "https://fieldnote-careers.vercel.app/fieldnote_careers"
             ]
         },
         {

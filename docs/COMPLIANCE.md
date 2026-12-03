@@ -56,7 +56,7 @@ The rules require the public URL to contain all of the following.
 | `site-actions.js`. | Page operations. Effects are `read`, `write`, or `irreversible`. |
 | `bridge/bridge-actions.js` and `bridge/action-bridge.html`. | Bridge module is source. `action-bridge.html` and `bridge/agent-manifest.json` are build outputs. |
 | Optional `.well-known` discovery files. | `.well-known/nsdeploy.json` and `.well-known/nsdeploy-agent.json`, plus `agent-mcp.json`. |
-| HTTPS in production, HTTP only on loopback. | `docs/DEPLOY.md`. Local partner URLs are loopback and called out by the build. |
+| HTTPS in production, HTTP only on loopback. | Live origins are wired: `https://role-desk-six.vercel.app`, `https://harborline-careers.vercel.app`, and `https://fieldnote-careers.vercel.app`. See `docs/DEPLOY.md`. |
 | CORS on public agent artifacts. | `vercel.json`. The skill's `serve_site.mjs` sends the same header locally. |
 | BYOK settings. | Runtime panel. Key is not in git. |
 | Irreversible actions confirm. | `file_packet` on the desk and `apply_for_role` on each employer use the page dialog. The shared employer apply uses `confirmsInWindow` and opens the employer window (`bridge/write-window.js`). |
@@ -89,7 +89,7 @@ The rules require the public URL to contain all of the following.
 
 ## What David still does
 
-1. Deploy the three apps and run `scripts/wire-partners.mjs` with the HTTPS origins. Put the URLs on the form.
+1. The three sites are deployed. After this wiring commit reaches `main`, Vercel redeploys them. Put the URLs from `docs/DEVPOST.md` on the form.
 2. Record the video from `docs/DEMO_SCRIPT.md` in his own voice, upload it as a public YouTube video under two minutes, and paste the link.
 3. Take screenshots of the running sites.
 4. Paste `docs/DEVPOST.md`, then register and submit on Devpost before 11 January 2027, 16:00 UTC.
